@@ -13,7 +13,11 @@ Source0:	https://github.com/qbittorrent/qBittorrent/archive/refs/tags/release-%{
 %else
 Source0:	https://downloads.sourceforge.net/project/qbittorrent/qbittorrent/qbittorrent-%{version}/qbittorrent-%{version}.tar.xz
 %endif
-Release:	%{?beta:0.%{beta}.}1
+# Clang can dynamically initialize Http::CRLF after EOH's static initializer,
+# so the WebUI end-of-headers marker is empty and every request is HTTP 400.
+# https://github.com/qbittorrent/qBittorrent/issues/23762
+Patch0:		qbittorrent-webui-eoh-clang.patch
+Release:	%{?beta:0.%{beta}.}2
 # qbittorrent-x86-build-fix.patch used to be here (disabled since 4.1.4) for a
 # -Wc++11-narrowing error on the statfs f_type switch in src/base/utils/fs.cpp
 # for non-x64 arches. It is gone: upstream now writes the switch as

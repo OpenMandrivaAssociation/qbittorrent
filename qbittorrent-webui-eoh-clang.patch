@@ -1,0 +1,15 @@
+--- a/src/base/http/requestparser.cpp
++++ b/src/base/http/requestparser.cpp
+@@ -52,7 +52,11 @@
+ 
+ namespace
+ {
+-    const QByteArray EOH = CRLF.repeated(2);
++    // Http::CRLF is an inline variable with dynamic initialization. Clang can
++    // run this static initializer first, while CRLF is still zero-filled, so
++    // EOH becomes empty and every WebUI request is rejected.
++    // https://github.com/qbittorrent/qBittorrent/issues/23762
++    const QByteArray EOH = QByteArrayLiteral("\x0D\x0A\x0D\x0A");
+ 
+     bool isDigit(const char c)
+     {
