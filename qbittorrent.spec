@@ -4,7 +4,7 @@
 
 Summary:		A lightweight but featureful BitTorrent client
 Name:		qbittorrent
-Version:		5.3.1
+Version:		5.3.2
 License:		GPLv2+
 Group:	Networking/File transfer
 Url:		https://qbittorrent.sourceforge.net
@@ -17,7 +17,7 @@ Source0:	https://downloads.sourceforge.net/project/qbittorrent/qbittorrent/qbitt
 # so the WebUI end-of-headers marker is empty and every request is HTTP 400.
 # https://github.com/qbittorrent/qBittorrent/issues/23762
 Patch0:		qbittorrent-webui-eoh-clang.patch
-Release:	%{?beta:0.%{beta}.}2
+Release:	%{?beta:0.%{beta}.}1
 # qbittorrent-x86-build-fix.patch used to be here (disabled since 4.1.4) for a
 # -Wc++11-narrowing error on the statfs f_type switch in src/base/utils/fs.cpp
 # for non-x64 arches. It is gone: upstream now writes the switch as
